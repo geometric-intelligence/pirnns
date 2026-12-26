@@ -41,7 +41,7 @@ lightning_logs/
 *.tar.gz
 /code/timescales/output/
 /code/timescales/tmp/
-/code/timescales/timescales/logs/
+/code/timescales/timescales/logs
 /code/timescales/timescales/notebooks/**/figs/
 /code/timescales/timescales/notebooks/**/*.html
 
