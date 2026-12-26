@@ -1,0 +1,51 @@
+# Two leaky Gaussian memories with context-dependent output routing.
+
+project_name: "context_gated_memory_proof_of_life"
+model_type: "rnn"
+task: "context_gated_memory"
+seed: 0
+
+accelerator: "gpu"
+devices: "auto"
+
+memory_poles: [0.9, 0.98]
+context_correlation: 0.95
+num_time_steps: 300
+loss_burn_in_steps: 150
+validation_seed: 424242
+dt: 1.0
+
+hidden_size: 64
+activation: "Tanh"
+dynamics_type: "rate"
+learn_time_constants: false
+time_constants_config:
+  type: "discrete"
+  values: [1.0]
+shared_time_constant: false
+normalize_hidden: false
+zero_diag_wrec: false
+recurrent_gain: 0.5
+noise_std: 0.0
+wrec_init: "normal_scaled"
+alpha_parameterization: "linear"
+use_biases: true
+
+learning_rate: 0.001
+weight_decay: 0.0
+max_steps: 2000
+val_every_n_steps: 50
+save_checkpoint_every_n_steps: 50
+lr_step_size: 2000
+gamma: 1.0
+use_lr_scheduler: false
+batch_size: 128
+num_val_trajectories: 512
+num_workers: 4
+gradient_clip_val: 1.0
+
+track_gradients: false
+track_tau_trajectory: false
+track_spectral_snapshots: false
+track_spectral_trajectory: false
+track_recurrent_restructuring: false

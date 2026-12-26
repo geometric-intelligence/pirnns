@@ -1,0 +1,28 @@
+# Stage 1: does each of three known predictive components turn on near a
+# different finite-data threshold?  One seed is deliberate for the first pass.
+
+base_config: "configs/transformer/categorical_multiscale_hmm.yaml"
+n_seeds: 1
+seeds_outermost: true
+
+fixed_overrides:
+  nested_pool_num_tokens: 262144
+
+experiments:
+  - name: "P_2048"
+    overrides: {num_train_tokens: 2048, max_epochs: 200}
+  - name: "P_4096"
+    overrides: {num_train_tokens: 4096, max_epochs: 160}
+  - name: "P_8192"
+    overrides: {num_train_tokens: 8192, max_epochs: 120}
+  - name: "P_16384"
+    overrides: {num_train_tokens: 16384, max_epochs: 100}
+  - name: "P_32768"
+    overrides: {num_train_tokens: 32768, max_epochs: 80}
+  - name: "P_65536"
+    overrides: {num_train_tokens: 65536, max_epochs: 60}
+  - name: "P_131072"
+    overrides: {num_train_tokens: 131072, max_epochs: 40}
+  - name: "P_262144"
+    overrides: {num_train_tokens: 262144, max_epochs: 30}
+

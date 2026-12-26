@@ -1,0 +1,57 @@
+# Optimization-robustness audit for the ReLU conditions in the main grid.
+#
+# The main grid used Adam at 1e-3.  This audit changes only the learning rate
+# (to 3e-4) and reruns every ReLU seed, avoiding post-hoc selection of only
+# the seeds that became numerically unstable.
+
+base_config: "configs/rnn/filtered_hermite.yaml"
+n_seeds: 5
+seeds_outermost: true
+
+naming:
+  format: "{condition}"
+
+fixed_overrides:
+  project_name: "filtered_hermite_2d_relu_stability"
+  hermite_orders: [1, 2, 3, 4]
+  pole_radii: [0.5, 0.8, 0.95, 0.99]
+  input_feature_orders: [1]
+  stationary_initialization: true
+  num_time_steps: 512
+  loss_burn_in_steps: 256
+  hidden_size: 128
+  batch_size: 256
+  num_val_trajectories: 1024
+  num_workers: 4
+  max_steps: 5000
+  val_every_n_steps: 100
+  learning_rate: 0.0003
+  optimizer_name: "adam"
+  use_lr_scheduler: false
+  recurrent_gain: 0.85
+  wrec_init: "orthogonal"
+  wrec_init_scale: 1.0
+  time_constants_config:
+    type: "discrete"
+    values: [1.0]
+  learn_time_constants: false
+  alpha_parameterization: "exponential"
+  use_biases: true
+  input_bias_init_std: 0.0
+  gradient_clip_val: 1.0
+  track_spectral_snapshots: true
+  track_spectral_trajectory: false
+  track_local_dynamics_trajectory: true
+  local_dynamics_log_every_n_validation_epochs: 5
+  fixed_point_max_iterations: 500
+  track_recurrent_restructuring: true
+  save_checkpoint_every_n_steps: 500
+
+variants:
+  condition:
+    relu_rate:
+      activation: "ReLU"
+      dynamics_type: "rate"
+    relu_voltage:
+      activation: "ReLU"
+      dynamics_type: "voltage"

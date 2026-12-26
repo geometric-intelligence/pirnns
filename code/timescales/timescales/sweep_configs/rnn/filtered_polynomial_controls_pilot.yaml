@@ -1,0 +1,21 @@
+base_config: "configs/rnn/filtered_polynomial.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "{target}_init{global_init_scale}"
+
+fixed_overrides:
+  project_name: "filtered_polynomial_controls_pilot"
+  activation_kwargs:
+    beta: 1.0
+
+variants:
+  target:
+    linear:
+      polynomial_coefficients: [0.0, 1.0]
+    cubic_residual:
+      polynomial_coefficients: [0.0, -3.0, 0.0, 1.0]
+
+grid:
+  global_init_scale: [0.03, 0.1, 1.0]

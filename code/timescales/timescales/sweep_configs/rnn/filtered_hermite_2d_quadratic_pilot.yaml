@@ -1,0 +1,52 @@
+# Targeted stability pilot after the unbounded quadratic recurrence failed.
+
+base_config: "configs/rnn/filtered_hermite.yaml"
+n_seeds: 1
+seeds_outermost: true
+
+naming:
+  format: "residual_quadratic_{dynamics}"
+
+fixed_overrides:
+  project_name: "filtered_hermite_2d_quadratic_pilot"
+  hermite_orders: [1, 2, 3, 4]
+  pole_radii: [0.5, 0.8, 0.95, 0.99]
+  input_feature_orders: [1]
+  stationary_initialization: true
+  num_time_steps: 512
+  loss_burn_in_steps: 256
+  hidden_size: 128
+  batch_size: 128
+  num_val_trajectories: 256
+  num_workers: 4
+  max_steps: 300
+  val_every_n_steps: 50
+  learning_rate: 0.001
+  optimizer_name: "adam"
+  use_lr_scheduler: false
+  activation: "ResidualQuadratic"
+  activation_kwargs:
+    coefficient: 0.5
+  recurrent_gain: 0.85
+  wrec_init: "orthogonal"
+  time_constants_config:
+    type: "discrete"
+    values: [1.0]
+  learn_time_constants: false
+  alpha_parameterization: "exponential"
+  use_biases: true
+  input_bias_init_std: 0.0
+  gradient_clip_val: 1.0
+  track_spectral_snapshots: true
+  track_spectral_trajectory: false
+  track_local_dynamics_trajectory: true
+  local_dynamics_log_every_n_validation_epochs: 1
+  track_recurrent_restructuring: true
+  save_checkpoint_every_n_steps: 150
+
+variants:
+  dynamics:
+    rate:
+      dynamics_type: "rate"
+    voltage:
+      dynamics_type: "voltage"

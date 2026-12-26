@@ -1,0 +1,251 @@
+{
+  "figure1": "illustrative; excluded",
+  "figure2_seeds": [
+    0,
+    1,
+    2
+  ],
+  "training_code_status": "frozen local source; historical equivalence pending",
+  "training_runs": [
+    {
+      "config": "paper/configs/figure2_gain0.3.yaml",
+      "seed": 0,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.3.yaml",
+      "seed": 1,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.3.yaml",
+      "seed": 2,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.5.yaml",
+      "seed": 0,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.5.yaml",
+      "seed": 1,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.5.yaml",
+      "seed": 2,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.7.yaml",
+      "seed": 0,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.7.yaml",
+      "seed": 1,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.7.yaml",
+      "seed": 2,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.9.yaml",
+      "seed": 0,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.9.yaml",
+      "seed": 1,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.9.yaml",
+      "seed": 2,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.99.yaml",
+      "seed": 0,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.99.yaml",
+      "seed": 1,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure2_gain0.99.yaml",
+      "seed": 2,
+      "figure": "2"
+    },
+    {
+      "config": "paper/configs/figure3_tanh.yaml",
+      "seed": 0,
+      "figure": "3"
+    },
+    {
+      "config": "paper/configs/figure3_linear.yaml",
+      "seed": 0,
+      "figure": "3"
+    },
+    {
+      "config": "paper/configs/cubic_beta0.yaml",
+      "seed": 0,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta0.yaml",
+      "seed": 1,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta0.yaml",
+      "seed": 2,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta0.yaml",
+      "seed": 0,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta0.yaml",
+      "seed": 1,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta0.yaml",
+      "seed": 2,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta0.25.yaml",
+      "seed": 0,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta0.25.yaml",
+      "seed": 1,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta0.25.yaml",
+      "seed": 2,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta0.25.yaml",
+      "seed": 0,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta0.25.yaml",
+      "seed": 1,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta0.25.yaml",
+      "seed": 2,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta0.5.yaml",
+      "seed": 0,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta0.5.yaml",
+      "seed": 1,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta0.5.yaml",
+      "seed": 2,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta0.5.yaml",
+      "seed": 0,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta0.5.yaml",
+      "seed": 1,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta0.5.yaml",
+      "seed": 2,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta1.yaml",
+      "seed": 0,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta1.yaml",
+      "seed": 1,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta1.yaml",
+      "seed": 2,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta1.yaml",
+      "seed": 0,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta1.yaml",
+      "seed": 1,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta1.yaml",
+      "seed": 2,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta2.yaml",
+      "seed": 0,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta2.yaml",
+      "seed": 1,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_beta2.yaml",
+      "seed": 2,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta2.yaml",
+      "seed": 0,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta2.yaml",
+      "seed": 1,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_dense_beta2.yaml",
+      "seed": 2,
+      "figure": "cubic"
+    },
+    {
+      "config": "paper/configs/cubic_selected.yaml",
+      "seed": 2,
+      "figure": "cubic"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+model_type: tinystories_language_model
+dataset: roneneldan/TinyStories
+data_dir: /home/facosta/tinystories/data/original_bpe4096
+
+vocab_size: 4096
+context_length: 256
+d_model: 256
+n_heads: 4
+d_mlp: 1024
+n_loops: 1
+init_std: 0.02
+expected_parameter_count: 1904384
+
+precision: bf16
+device: cuda
+batch_size: 128
+validation_batch_size: 128
+validation_max_tokens: all
+
+learning_rate: 0.0003
+betas: [0.9, 0.95]
+optimizer_epsilon: 1.0e-8
+weight_decay: 0.1
+gradient_clip: 1.0
+warmup_tokens: 6553600
+minimum_lr_ratio: 0.1
+schedule_tokens: one_epoch
+max_tokens: one_epoch
+
+log_every_steps: 50
+evaluation_milestones:
+  - 2000000
+  - 5000000
+  - 10000000
+  - 25000000
+  - 50000000
+  - 100000000
+  - 200000000
+  - 300000000
+  - 400000000
+sample_max_new_tokens: 128
+sample_prompts:
+  - "Once upon a time, there was a little girl named Lily."
+  - "Tom was afraid of the dark, but one day"
+  - "The small rabbit found a shiny red box."

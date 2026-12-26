@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Linear learning & recurrent gain",
+    "href": "/experiments/linear-realizations/",
+    "description": "Task-coupled modes, gain-dependent learning, and spectral reorganization.",
+    "date": "Draft experiment",
+    "tags": [
+      "Figure 2",
+      "Interactive",
+      "Archived results"
+    ]
+  },
+  {
+    "title": "Linear scaffold to nonlinear memory",
+    "href": "/experiments/nonlinear-memory/",
+    "description": "Matched learning curves, stability transitions, and the emergence of memory-state geometry.",
+    "date": "Draft experiment",
+    "tags": [
+      "Figure 3",
+      "Interactive",
+      "Archived results"
+    ]
+  },
+  {
+    "title": "Filtered cubic & nonlinear acquisition",
+    "href": "/experiments/filtered-cubic/",
+    "description": "Activation curvature, first-/third-order recovery, and the duration of the linear plateau.",
+    "date": "Draft experiment",
+    "tags": [
+      "Appendix \u00b7 filtered cubic",
+      "Interactive",
+      "Archived results"
+    ]
+  },
+  {
+    "title": "Oscillatory BCL realizations",
+    "href": "/experiments/driven-resonator/",
+    "description": "Three complex-pole pairs, learned decay and oscillation, and analytic impulse-response comparisons.",
+    "date": "Draft experiment",
+    "tags": [
+      "Appendix \u00b7 driven resonator",
+      "Interactive",
+      "Archived results"
+    ]
+  },
+  {
+    "title": "Sparsity & BCL realization",
+    "href": "/experiments/sparsity-bcl/",
+    "description": "How do weight and activity penalties change linear RNN representations while preserving prediction?",
+    "date": "November 21, 2026",
+    "tags": [
+      "Linear RNN",
+      "Signed NBFF",
+      "195 runs",
+      "Pilot"
+    ]
+  }
+]

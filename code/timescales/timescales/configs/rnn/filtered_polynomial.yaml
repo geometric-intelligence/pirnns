@@ -1,0 +1,67 @@
+# Scalar Gaussian input with a filtered monomial-basis polynomial target.
+
+project_name: "filtered_cubic_phase_pilot"
+enable_wandb: false
+model_type: "rnn"
+task: "filtered_polynomial"
+seed: 0
+
+accelerator: "gpu"
+devices: "auto"
+
+polynomial_coefficients: [0.0, 0.0, 0.0, 1.0]
+pole_radius: 0.9
+center_polynomial: true
+normalize_target_variance: true
+num_time_steps: 256
+loss_burn_in_steps: 128
+validation_seed: 2718
+dt: 1.0
+
+hidden_size: 128
+activation: "NormalizedTanh"
+activation_kwargs:
+  beta: 1.0
+global_init_scale: 1.0
+learn_time_constants: false
+time_constants_config:
+  type: "discrete"
+  values: [1.0]
+shared_time_constant: false
+normalize_hidden: false
+zero_diag_wrec: false
+recurrent_gain: 0.5
+noise_std: 0.0
+wrec_init: "normal_scaled"
+alpha_parameterization: "exponential"
+dynamics_type: "rate"
+use_biases: false
+
+learning_rate: 0.001
+weight_decay: 0.0
+max_steps: 5000
+val_every_n_steps: 50
+lr_step_size: 1000
+gamma: 1.0
+use_lr_scheduler: false
+optimizer_name: "adam"
+batch_size: 128
+num_val_trajectories: 512
+num_workers: 4
+gradient_clip_val: 1.0
+
+freeze_initial_context_projection: true
+track_gradients: false
+track_tau_trajectory: false
+track_spectral_snapshots: true
+track_spectral_trajectory: true
+spectral_trajectory_log_every_n_validation_epochs: 2
+spectral_trajectory_include_wrec: false
+track_local_dynamics_trajectory: true
+# With zero biases and an odd activation, the origin is an exact fixed point and
+# its Jacobian is already captured cheaply by spectral_trajectory. Keep the
+# autograd-based diagnostic only at initialization/finalization for validation.
+local_dynamics_log_every_n_validation_epochs: 100000
+fixed_point_max_iterations: 500
+track_recurrent_restructuring: true
+save_checkpoint_every_n_steps: 250

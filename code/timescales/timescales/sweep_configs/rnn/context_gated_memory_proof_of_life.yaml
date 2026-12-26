@@ -1,0 +1,15 @@
+base_config: "configs/rnn/context_gated_memory.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "{network}"
+
+variants:
+  network:
+    linear:
+      activation: "Identity"
+      use_biases: false
+    tanh:
+      activation: "Tanh"
+      use_biases: true

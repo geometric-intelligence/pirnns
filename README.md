@@ -1,85 +1,59 @@
-# Timescales in Recurrent Neural Networks
+# Learning Dynamics
 
+*How task structure shapes computation and representations in neural networks.*
 
-## Getting Started
+Research code for studying task-defined temporal prediction and recurrent
+neural-network learning. The repository preserves the original Git history;
+the Python project now lives in `code/timescales/` within one project workspace.
 
-### Clone the repository & navigate to the directory:
+## Source layout
 
-```bash
-git clone https://github.com/geometric-intelligence/timescales.git
-cd timescales
-```
+| Directory | Purpose |
+| --- | --- |
+| `code/timescales/timescales/` | RNNs, sequence models, synthetic tasks, training and sweeps |
+| `code/timescales/scripts/` | Analysis and experiment entry points |
+| `code/timescales/tests/` | Scientific and implementation checks |
+| `code/timescales/paper/` | Paper reproduction runner and configurations |
+| `code/timescales/experiment_results/*/source/` | Archived figure-analysis source |
+| `experiments/sparsity_bcl/` | Linear NBFF regularization pilot |
+| `project_site/` | Local interactive experiment notebook |
+| `tools/` | Workspace verification and synchronization utilities |
 
-### Install Poetry
+The local workspace may also contain an independently versioned Overleaf paper
+checkout, private rebuttal documents and experimental inputs. Those are not
+part of this public code repository. Run logs, checkpoints and environments
+are also excluded from Git.
 
-This project uses [Poetry](https://python-poetry.org/) to manage dependencies.
+## Python environment
 
-1. Install Poetry (if you don't have it already):
+The package is a Poetry project:
 
-```bash
-curl -sSL https://install.python-poetry.org | python3 -
-```
-
-2. Make sure that Poetry is accessible in your PATH. For example, add the following to your `.zshrc` file:
-
-```bash
-export PATH="~/.local/bin:$PATH"
-```
-
-3. Check that Poetry is installed correctly:
-
-```bash
-poetry --version
-```
-
-### Setup the environment
-
-1. Install dependencies
-
-```bash
+```sh
+cd code/timescales
 poetry install
+poetry run pytest tests
 ```
 
-2. Install the poetry shell plugin
+See that directory's README and `paper/README.md` for training and analysis
+commands. Run experiment commands from the directory their configuration
+expects; the Python package remains in its original relative layout.
 
-```bash
-poetry self add poetry-plugin-shell
+## Local experiment notebook
+
+From this repository root:
+
+```sh
+python3 project_site/serve.py
 ```
 
-3. Activate the virtual environment
+Open http://127.0.0.1:8765/ . The plotting library is bundled locally. Scientific
+dashboard inputs are private companion data and must be restored or linked
+into the workspace before opening result pages; a code-only clone does not
+contain the unpublished manuscript or run archives.
 
-```bash
-poetry shell
-```
+## Reproducibility
 
-### Start coding!
-
-```bash
-python my_script.py
-```
-
-## Before sending a PR, make sure to format, lint, type check, and test the code:
-
-```bash
-black .
-ruff check --fix .
-mypy .
-pytest .
-```
-
-
-## To set up the kernel for Jupyter notebooks:
-
-1. Run the following command:
-
-```bash
-python -m ipykernel install --user --name timescales --display-name "Python (timescales)"
-```
-
-2. Verify the kernel was created:
-
-```bash
-jupyter kernelspec list
-```
-
-3. Refresh the kernel selector. If it doesn't show up, then (if using VSCode/Cursor): press `Command+Shift+P` to open the command palette, and select `Developer: Reload Window` to refresh the window.
+Use the same Git commit on development and execution machines. The
+`transformer-timescales` branch contains the current integrated research source.
+Keep environment installations and large experimental outputs outside the
+tracked tree, and link logs to an appropriate data disk on execution machines.

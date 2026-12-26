@@ -1,0 +1,72 @@
+# Runtime and numerical-stability pilot; not part of the inferential grid.
+
+base_config: "configs/rnn/filtered_hermite.yaml"
+n_seeds: 1
+seeds_outermost: true
+
+naming:
+  format: "{condition}"
+
+fixed_overrides:
+  project_name: "filtered_hermite_2d_pilot"
+  hermite_orders: [1, 2, 3, 4]
+  pole_radii: [0.5, 0.8, 0.95, 0.99]
+  input_feature_orders: [1]
+  stationary_initialization: true
+  num_time_steps: 512
+  loss_burn_in_steps: 256
+  hidden_size: 128
+  batch_size: 128
+  num_val_trajectories: 256
+  num_workers: 4
+  max_steps: 300
+  val_every_n_steps: 50
+  learning_rate: 0.001
+  optimizer_name: "adam"
+  use_lr_scheduler: false
+  recurrent_gain: 0.85
+  wrec_init: "orthogonal"
+  time_constants_config:
+    type: "discrete"
+    values: [1.0]
+  learn_time_constants: false
+  alpha_parameterization: "exponential"
+  use_biases: true
+  input_bias_init_std: 0.0
+  gradient_clip_val: 1.0
+  track_spectral_snapshots: true
+  track_spectral_trajectory: false
+  track_local_dynamics_trajectory: true
+  local_dynamics_log_every_n_validation_epochs: 1
+  fixed_point_max_iterations: 500
+  track_recurrent_restructuring: true
+  save_checkpoint_every_n_steps: 150
+
+variants:
+  condition:
+    linear:
+      activation: "Identity"
+      dynamics_type: "rate"
+      use_biases: false
+    tanh_rate:
+      activation: "Tanh"
+      dynamics_type: "rate"
+    tanh_voltage:
+      activation: "Tanh"
+      dynamics_type: "voltage"
+    relu_rate:
+      activation: "ReLU"
+      dynamics_type: "rate"
+    relu_voltage:
+      activation: "ReLU"
+      dynamics_type: "voltage"
+    residual_quadratic_rate:
+      activation: "ResidualQuadratic"
+      activation_kwargs:
+        coefficient: 0.5
+      dynamics_type: "rate"
+    residual_quadratic_voltage:
+      activation: "ResidualQuadratic"
+      activation_kwargs:
+        coefficient: 0.5
+      dynamics_type: "voltage"

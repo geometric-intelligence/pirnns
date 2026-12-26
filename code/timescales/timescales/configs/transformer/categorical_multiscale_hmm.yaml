@@ -1,0 +1,63 @@
+# Finite-data categorical HMM next-token prediction.
+
+project_name: "categorical_hmm_scaling"
+model_type: "transformer"
+task: "categorical_multiscale_hmm"
+architecture: "softmax_tanh"
+seed: 0
+
+accelerator: "gpu"
+devices: "auto"
+
+# Three separated predictive modes.  Their characteristic covariance signals
+# imply well-separated data thresholds while retaining visible Bayes utility.
+n_components: 3
+timescales: [8.0, 32.0, 128.0]
+observation_flip_probabilities: [0.10, 0.30, 0.40]
+context_length: 128
+num_train_tokens: 65536
+nested_pool_num_tokens: 262144
+num_val_trajectories: 512
+data_seed: 2026
+validation_seed: 2027
+prediction_mode: "all"
+
+# Exact-filter reference calculation and task-statistic fits.
+bayes_reference_context_length: 512
+bayes_reference_trajectories: 4096
+statistic_fit_min_lag: 2
+statistic_fit_max_lag: 64
+entropy_fit_min_context: 2
+entropy_fit_max_context: 16
+
+# One-layer nonlinear causal attention model.  Token IDs are embedded from an
+# eight-symbol vocabulary and logits are trained with ordinary cross entropy.
+d_model: 64
+n_heads: 4
+d_mlp: 128
+max_context_length: 128
+residual_init_scale: 0.08
+residual_gain: 1.0
+attention_logit_scale: 1.0
+output_coupling_gamma: null
+loss_function: "cross_entropy"
+clark_loss_scaling: false
+
+optimizer_name: "adam"
+learning_rate: 0.003
+weight_decay: 0.0
+use_lr_scheduler: false
+gradient_clip_val: 1.0
+
+max_epochs: 60
+check_val_every_n_epoch: 5
+batch_size: 32
+num_workers: 0
+
+save_checkpoint_every_n_steps: null
+save_checkpoint_every_n_epochs: null
+track_tau_trajectory: false
+track_spectral_snapshots: false
+track_spectral_trajectory: false
+track_recurrent_restructuring: false
+track_gradients: false

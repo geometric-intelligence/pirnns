@@ -1,0 +1,2 @@
+# Added to the existing project environment for the TinyStories data pipeline.
+tokenizers==0.21.4

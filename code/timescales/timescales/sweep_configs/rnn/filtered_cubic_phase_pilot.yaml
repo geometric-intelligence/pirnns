@@ -1,0 +1,13 @@
+base_config: "configs/rnn/filtered_polynomial.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "init{global_init_scale}_beta{activation_kwargs__beta}"
+
+fixed_overrides:
+  project_name: "filtered_cubic_phase_pilot"
+
+grid:
+  global_init_scale: [0.03, 0.1, 0.3, 1.0, 3.0]
+  activation_kwargs__beta: [0.0, 0.25, 0.5, 1.0, 2.0]

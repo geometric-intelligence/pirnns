@@ -1,0 +1,83 @@
+# One-seed linear-RNN screen testing whether nonlinear loss-curve clusters are
+# inherited from initialization. All three matrix scales are explicit.
+base_config: "configs/rnn/sequential_mnist.yaml"
+n_seeds: 1
+seeds_outermost: true
+
+naming:
+  format: "{condition}"
+
+fixed_overrides:
+  project_name: "sequential_mnist_linear_128_init_cluster_screen"
+  enable_wandb: false
+  hidden_size: 128
+  activation: "Identity"
+  dynamics_type: "rate"
+  use_biases: true
+  max_steps: 3000
+  val_subset: 5000
+  validation_schedule:
+    - until_step: 200
+      every_n_steps: 5
+    - until_step: 1000
+      every_n_steps: 20
+    - until_step: 3000
+      every_n_steps: 100
+  validate_at_step_zero: true
+  save_checkpoint_every_n_steps: 500
+  track_gradients: false
+  track_tau_trajectory: false
+  track_spectral_snapshots: false
+  track_spectral_trajectory: false
+  track_local_dynamics_trajectory: false
+  track_recurrent_restructuring: false
+
+variants:
+  condition:
+    linear_gaussian_g0p5_s0p03:
+      recurrent_gain: 0.5
+      wrec_init: "normal_scaled"
+      global_init_scale: 0.03
+      wrec_init_scale: 0.03
+      win_init_scale: 0.03
+      wout_init_scale: 0.03
+
+    linear_gaussian_g0p5_s0p1:
+      recurrent_gain: 0.5
+      wrec_init: "normal_scaled"
+      global_init_scale: 0.1
+      wrec_init_scale: 0.1
+      win_init_scale: 0.1
+      wout_init_scale: 0.1
+
+    linear_gaussian_g0p5_s0p3:
+      recurrent_gain: 0.5
+      wrec_init: "normal_scaled"
+      global_init_scale: 0.3
+      wrec_init_scale: 0.3
+      win_init_scale: 0.3
+      wout_init_scale: 0.3
+
+    linear_ortho_g0p85_s0p5:
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 0.5
+      wrec_init_scale: 0.5
+      win_init_scale: 0.5
+      wout_init_scale: 0.5
+
+    linear_ortho_g0p85_s1:
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 1.0
+      wrec_init_scale: 1.0
+      win_init_scale: 1.0
+      wout_init_scale: 1.0
+
+    linear_ortho_g0p85_s1p5:
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 1.5
+      wrec_init_scale: 1.5
+      win_init_scale: 1.5
+      wout_init_scale: 1.5

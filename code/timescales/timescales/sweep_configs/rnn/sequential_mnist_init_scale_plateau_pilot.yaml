@@ -1,0 +1,35 @@
+# One-seed screening sweep for a sequential-MNIST linear-loss plateau.
+# Keep the rate-tanh architecture and optimizer fixed; vary only the common
+# multiplier applied to W_in, W_rec, and W_out at initialization.
+base_config: "configs/rnn/sequential_mnist.yaml"
+n_seeds: 1
+seeds_outermost: true
+
+naming:
+  format: "init{global_init_scale}"
+
+fixed_overrides:
+  project_name: "sequential_mnist_init_scale_plateau_pilot"
+  enable_wandb: false
+  activation: "Tanh"
+  dynamics_type: "rate"
+  max_steps: 4000
+  val_subset: 5000
+  validation_schedule:
+    - until_step: 100
+      every_n_steps: 5
+    - until_step: 1000
+      every_n_steps: 20
+    - until_step: 4000
+      every_n_steps: 100
+  validate_at_step_zero: true
+  save_checkpoint_every_n_steps: 500
+  track_gradients: false
+  track_tau_trajectory: false
+  track_spectral_snapshots: false
+  track_spectral_trajectory: false
+  track_local_dynamics_trajectory: false
+  track_recurrent_restructuring: false
+
+grid:
+  global_init_scale: [0.03, 0.1, 0.3, 0.5, 1.0]

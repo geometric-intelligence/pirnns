@@ -1,0 +1,2 @@
+-r requirements-training.txt
+pytest>=8,<10

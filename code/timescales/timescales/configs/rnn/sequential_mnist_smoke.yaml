@@ -1,0 +1,43 @@
+project_name: "sequential_mnist_smoke"
+model_type: "rnn"
+task: "sequential_mnist"
+seed: 0
+accelerator: "cpu"
+devices: 1
+data_dir: "~/.cache/timescales/mnist"
+download: false
+center_targets: true
+data_seed: 31415
+train_subset: 512
+val_subset: 256
+num_time_steps: 28
+dt: 1.0
+hidden_size: 16
+activation: "Tanh"
+learn_time_constants: false
+time_constants_config:
+  type: "discrete"
+  values: [1.0]
+shared_time_constant: false
+normalize_hidden: false
+zero_diag_wrec: false
+recurrent_gain: 0.85
+noise_std: 0.0
+wrec_init: "orthogonal"
+alpha_parameterization: "exponential"
+dynamics_type: "rate"
+use_biases: true
+input_bias_init_std: 0.0
+learning_rate: 0.001
+weight_decay: 0.0
+max_steps: 2
+val_every_n_steps: 1
+gamma: 1.0
+use_lr_scheduler: false
+batch_size: 64
+num_workers: 0
+gradient_clip_val: 1.0
+track_tau_trajectory: false
+track_spectral_snapshots: false
+track_spectral_trajectory: false
+track_recurrent_restructuring: false

@@ -1,0 +1,142 @@
+# Focused one-seed follow-up to the sequential-MNIST plateau signs-of-life
+# screen. Explicit per-matrix scales avoid global/per-matrix precedence issues.
+base_config: "configs/rnn/sequential_mnist.yaml"
+n_seeds: 1
+seeds_outermost: true
+
+naming:
+  format: "{condition}"
+
+fixed_overrides:
+  project_name: "sequential_mnist_plateau_focused_followup"
+  enable_wandb: false
+  activation: "NormalizedTanh"
+  dynamics_type: "rate"
+  use_biases: false
+  max_steps: 3000
+  val_subset: 5000
+  validation_schedule:
+    - until_step: 200
+      every_n_steps: 5
+    - until_step: 1000
+      every_n_steps: 20
+    - until_step: 3000
+      every_n_steps: 100
+  validate_at_step_zero: true
+  save_checkpoint_every_n_steps: 500
+  track_gradients: false
+  track_tau_trajectory: false
+  track_spectral_snapshots: false
+  track_spectral_trajectory: false
+  track_local_dynamics_trajectory: false
+  track_recurrent_restructuring: false
+
+variants:
+  condition:
+    ortho_g0p85_s0p5_b0p15:
+      activation_kwargs: {beta: 0.15}
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 0.5
+      wrec_init_scale: 0.5
+      win_init_scale: 0.5
+      wout_init_scale: 0.5
+
+    ortho_g0p85_s1_b0p15:
+      activation_kwargs: {beta: 0.15}
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 1.0
+      wrec_init_scale: 1.0
+      win_init_scale: 1.0
+      wout_init_scale: 1.0
+
+    ortho_g0p85_s1p5_b0p15:
+      activation_kwargs: {beta: 0.15}
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 1.5
+      wrec_init_scale: 1.5
+      win_init_scale: 1.5
+      wout_init_scale: 1.5
+
+    ortho_g0p85_s0p5_b0p2:
+      activation_kwargs: {beta: 0.2}
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 0.5
+      wrec_init_scale: 0.5
+      win_init_scale: 0.5
+      wout_init_scale: 0.5
+
+    ortho_g0p85_s1_b0p2:
+      activation_kwargs: {beta: 0.2}
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 1.0
+      wrec_init_scale: 1.0
+      win_init_scale: 1.0
+      wout_init_scale: 1.0
+
+    ortho_g0p85_s1p5_b0p2:
+      activation_kwargs: {beta: 0.2}
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 1.5
+      wrec_init_scale: 1.5
+      win_init_scale: 1.5
+      wout_init_scale: 1.5
+
+    ortho_g0p85_s0p5_b0p3:
+      activation_kwargs: {beta: 0.3}
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 0.5
+      wrec_init_scale: 0.5
+      win_init_scale: 0.5
+      wout_init_scale: 0.5
+
+    ortho_g0p85_s1_b0p3:
+      activation_kwargs: {beta: 0.3}
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 1.0
+      wrec_init_scale: 1.0
+      win_init_scale: 1.0
+      wout_init_scale: 1.0
+
+    ortho_g0p85_s1p5_b0p3:
+      activation_kwargs: {beta: 0.3}
+      recurrent_gain: 0.85
+      wrec_init: "orthogonal"
+      global_init_scale: 1.5
+      wrec_init_scale: 1.5
+      win_init_scale: 1.5
+      wout_init_scale: 1.5
+
+    gaussian_g0p5_s0p03_b0p25:
+      activation_kwargs: {beta: 0.25}
+      recurrent_gain: 0.5
+      wrec_init: "normal_scaled"
+      global_init_scale: 0.03
+      wrec_init_scale: 0.03
+      win_init_scale: 0.03
+      wout_init_scale: 0.03
+
+    gaussian_g0p5_s0p1_b0p25:
+      activation_kwargs: {beta: 0.25}
+      recurrent_gain: 0.5
+      wrec_init: "normal_scaled"
+      global_init_scale: 0.1
+      wrec_init_scale: 0.1
+      win_init_scale: 0.1
+      wout_init_scale: 0.1
+
+    gaussian_g0p5_s0p3_b0p25:
+      activation_kwargs: {beta: 0.25}
+      recurrent_gain: 0.5
+      wrec_init: "normal_scaled"
+      global_init_scale: 0.3
+      wrec_init_scale: 0.3
+      win_init_scale: 0.3
+      wout_init_scale: 0.3

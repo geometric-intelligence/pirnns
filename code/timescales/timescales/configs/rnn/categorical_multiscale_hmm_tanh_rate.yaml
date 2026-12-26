@@ -1,0 +1,77 @@
+# Finite-data categorical HMM next-token prediction with a vanilla tanh rate RNN.
+
+project_name: "categorical_hmm_tanh_rate_scaling"
+model_type: "rnn"
+task: "categorical_multiscale_hmm"
+seed: 0
+
+accelerator: "gpu"
+devices: "auto"
+
+# Finite-mode task defaults. The scale-free sweep overrides these fields.
+n_components: 3
+timescales: [8.0, 32.0, 128.0]
+observation_flip_probabilities: [0.10, 0.30, 0.40]
+context_length: 128
+num_train_tokens: 65536
+nested_pool_num_tokens: 262144
+num_val_trajectories: 512
+data_seed: 2026
+validation_seed: 2027
+prediction_mode: "all"
+
+# Exact-filter reference calculation and task-statistic fits.
+bayes_reference_context_length: 512
+bayes_reference_trajectories: 4096
+statistic_fit_min_lag: 2
+statistic_fit_max_lag: 64
+entropy_fit_min_context: 2
+entropy_fit_max_context: 16
+
+# For the finite-mode vocabulary (V=8), N=176 gives 34,144 trainable
+# parameters versus 34,304 in the transformer (0.47% fewer). The unused
+# initial-context projection is frozen and excluded from this count.
+hidden_size: 176
+activation: "Tanh"
+dt: 1.0
+learn_time_constants: false
+time_constants_config:
+  type: "discrete"
+  values: [1.0]
+shared_time_constant: false
+normalize_hidden: false
+zero_diag_wrec: false
+recurrent_gain: 1.0
+noise_std: 0.0
+wrec_init: "orthogonal"
+wrec_init_scale: 1.0
+recurrent_parameterization: "standard"
+output_coupling_gamma: null
+use_biases: true
+alpha_parameterization: "linear"
+dynamics_type: "rate"
+freeze_initial_context_projection: true
+
+# Match the transformer's optimizer, batch-token budget, and epoch schedule.
+optimizer_name: "adam"
+learning_rate: 0.003
+weight_decay: 0.0
+use_lr_scheduler: false
+step_size: 1000
+gamma: 1.0
+clark_loss_scaling: false
+gradient_clip_val: 1.0
+
+max_epochs: 60
+check_val_every_n_epoch: 5
+batch_size: 32
+num_workers: 0
+
+save_checkpoint_every_n_steps: null
+save_checkpoint_every_n_epochs: null
+track_tau_trajectory: false
+track_spectral_snapshots: false
+track_spectral_trajectory: false
+track_recurrent_restructuring: false
+track_gradients: false
+

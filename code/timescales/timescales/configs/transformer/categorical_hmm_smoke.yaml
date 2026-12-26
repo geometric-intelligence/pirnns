@@ -1,0 +1,51 @@
+project_name: "categorical_hmm_smoke"
+model_type: "transformer"
+task: "categorical_multiscale_hmm"
+architecture: "softmax_tanh"
+seed: 0
+
+accelerator: "cpu"
+devices: 1
+n_components: 3
+timescales: [4.0, 8.0, 16.0]
+observation_flip_probabilities: [0.1, 0.2, 0.3]
+context_length: 16
+num_train_tokens: 512
+nested_pool_num_tokens: 512
+num_val_trajectories: 16
+data_seed: 11
+validation_seed: 12
+prediction_mode: "all"
+bayes_reference_context_length: 32
+bayes_reference_trajectories: 256
+statistic_fit_min_lag: 2
+statistic_fit_max_lag: 8
+entropy_fit_min_context: 2
+entropy_fit_max_context: 8
+
+d_model: 12
+n_heads: 3
+d_mlp: 24
+max_context_length: 16
+residual_init_scale: 0.08
+residual_gain: 1.0
+attention_logit_scale: 1.0
+output_coupling_gamma: null
+loss_function: "cross_entropy"
+clark_loss_scaling: false
+
+optimizer_name: "adam"
+learning_rate: 0.003
+weight_decay: 0.0
+use_lr_scheduler: false
+gradient_clip_val: 1.0
+max_epochs: 2
+check_val_every_n_epoch: 1
+batch_size: 8
+num_workers: 0
+save_checkpoint_every_n_steps: null
+track_tau_trajectory: false
+track_spectral_snapshots: false
+track_spectral_trajectory: false
+track_recurrent_restructuring: false
+track_gradients: false
