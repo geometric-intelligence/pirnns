@@ -26,7 +26,7 @@ for item in json.loads((PUBLIC/'experiments.json').read_text()):
     assert '__TITLE__' not in html and '__SLUG__' not in html
 assert counts=={'linear-realizations':7,'nonlinear-memory':8,'filtered-cubic':4,'driven-resonator':8}
 
-results=WORK/'code/timescales/experiment_results'
+results=WORK/'runs_data'
 analysis=results/'figure3_mse_current/data/rich_mse/analysis'
 with np.load(analysis/'checkpoint_500_vs_final_640traj/geometry.npz') as geometry,np.load(analysis/'fixed_points_final/fixed_points.npz') as fixed:
     expected=(fixed['hidden']-geometry['pca_mean'])@geometry['pca_components'][:3].T

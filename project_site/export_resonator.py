@@ -8,7 +8,7 @@ import torch
 from scipy.linalg import eig
 from scipy.optimize import linear_sum_assignment
 
-ROOT=Path('/home/facosta/iclr2027-rebuttal/timescales/timescales/logs/experiments/rebuttal_driven_resonator/g0.5')
+ROOT=Path('/data/facosta/learning-dynamics/archives/iclr-rebuttal/rebuttal_driven_resonator/g0.5')
 payload={'source':'Archived rebuttal_driven_resonator/g0.5, Daisy','runs':[],'sha256':{}}
 def load(path):
     payload['sha256'][str(path.relative_to(ROOT))]=hashlib.sha256(path.read_bytes()).hexdigest()

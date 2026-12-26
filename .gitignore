@@ -1,16 +1,21 @@
-# This repository contains public source. Private workspace companions stay local.
+# Public source allowlist; private papers and local recovery data stay private.
 /*
 !/.gitignore
 !/README.md
-!/code/
+!/pyproject.toml
+!/poetry.lock
+!/.python-version
+!/requirements-tinystories.txt
+!/src/
+!/scripts/
+!/notebooks/
+!/test/
+!/docs/
+!/paper/
+!/runs_data/
 !/experiments/
 !/project_site/
 !/tools/
-
-/code/*
-!/code/timescales/
-
-# Environments, caches, run logs, weights and generated artifacts.
 .DS_Store
 .venv/
 venv/
@@ -39,27 +44,23 @@ lightning_logs/
 *.mp4
 *.zip
 *.tar.gz
-/code/timescales/output/
-/code/timescales/tmp/
-/code/timescales/timescales/logs
-/code/timescales/timescales/notebooks/**/figs/
-/code/timescales/timescales/notebooks/**/*.html
-
-# Preserve figure-analysis source without publishing raw/private experiment data.
-/code/timescales/experiment_results/**
-!/code/timescales/experiment_results/**/
-!/code/timescales/experiment_results/**/*.py
-!/code/timescales/experiment_results/**/*.sh
-!/code/timescales/experiment_results/**/source/**/*.yaml
-!/code/timescales/experiment_results/**/source/**/*.yml
-/code/timescales/experiment_releases/**
-!/code/timescales/experiment_releases/**/
-!/code/timescales/experiment_releases/**/*.py
-!/code/timescales/experiment_releases/**/*.sh
-!/code/timescales/experiment_releases/**/*.yaml
-!/code/timescales/experiment_releases/**/*.yml
-
-# Local experiment results and the private dashboard data are synced separately.
+/notebooks/**/figs/
+/notebooks/**/*.pdf
+/notebooks/**/*.png
+/notebooks/**/*.html
+/notebooks/**/best_seeds.csv
+/runs_data/**
+!/runs_data/**/
+!/runs_data/**/*.py
+!/runs_data/**/*.sh
+!/runs_data/**/source/**/*.yaml
+!/runs_data/**/source/**/*.yml
+/experiments/releases/**
+!/experiments/releases/**/
+!/experiments/releases/**/*.py
+!/experiments/releases/**/*.sh
+!/experiments/releases/**/*.yaml
+!/experiments/releases/**/*.yml
 /experiments/*/results/
 /project_site/public/data/
 /project_site/public/figures/
@@ -67,6 +68,3 @@ lightning_logs/
 /project_site/*.jpg
 /project_site/verification.json
 /project_site/browser_verification.json
-
-# The independently synced Overleaf checkout, reviews, releases, source snapshots,
-# PDFs and consolidation recovery data are excluded by the root allowlist above.

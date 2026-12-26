@@ -12,7 +12,7 @@ import numpy as np
 
 HERE=Path(__file__).resolve().parent
 WORK=HERE.parent
-RESULTS=WORK/'code/timescales/experiment_results'
+RESULTS=WORK/'runs_data'
 PAPER=WORK/'main-latex/ICLR_2027'
 PUBLIC=HERE/'public'
 SOURCES={}

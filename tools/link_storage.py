@@ -24,7 +24,7 @@ def main():
         destination.symlink_to(source,target_is_directory=source.is_dir());linked.append(str(destination.relative_to(root)))
     def walk(source,relative):
         name=relative.as_posix()
-        if name == 'code/timescales/timescales/logs':return
+        if name == 'runs':return
         if name in tracked:return
         if name in prefixes:
             (root/relative).mkdir(parents=True,exist_ok=True)
@@ -37,7 +37,7 @@ def main():
         walk(source,Path(source.name))
     runtime=data/'runtime';runtime.mkdir(parents=True,exist_ok=True)
     (runtime/'experiments').mkdir(exist_ok=True)
-    logs=root/'code/timescales/timescales/logs'
+    logs=root/'runs'
     # Logs are execution artifacts even if the private snapshot contains old logs.
     if not logs.exists() and not logs.is_symlink():link(runtime,logs)
     archives=data/'archives';archives.mkdir(exist_ok=True)
