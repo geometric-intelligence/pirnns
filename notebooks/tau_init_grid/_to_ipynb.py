@@ -68,9 +68,9 @@ def to_notebook(cells):
         "cells": out,
         "metadata": {
             "kernelspec": {
-                "display_name": "Python (timescales)",
+                "display_name": "Python (Learning Dynamics)",
                 "language": "python",
-                "name": "timescales",
+                "name": "learning-dynamics",
             },
             "language_info": {"name": "python", "version": "3.11"},
         },
