@@ -1,0 +1,13 @@
+base_config: "configs/rnn/hermite_sine_cue.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "{network}"
+
+variants:
+  network:
+    linear:
+      activation: "Identity"
+    tanh:
+      activation: "Tanh"

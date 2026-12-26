@@ -1,0 +1,62 @@
+accelerator: gpu
+activation: NormalizedTanh
+activation_kwargs:
+  beta: 1.0
+alpha_parameterization: exponential
+batch_size: 128
+center_polynomial: true
+devices: 1
+dt: 1.0
+dynamics_type: rate
+enable_wandb: false
+fixed_point_max_iterations: 500
+freeze_initial_context_projection: true
+gamma: 1.0
+global_init_scale: 1.0
+gradient_clip_val: 1.0
+hidden_size: 128
+learn_time_constants: false
+learning_rate: 0.001
+local_dynamics_log_every_n_validation_epochs: 100000
+loss_burn_in_steps: 128
+lr_step_size: 1000
+max_steps: 5000
+model_type: rnn
+noise_std: 0.0
+normalize_hidden: false
+normalize_target_variance: true
+num_time_steps: 256
+num_val_trajectories: 512
+num_workers: 4
+optimizer_name: adam
+pole_radius: 0.9
+polynomial_coefficients:
+- 0.0
+- 0.0
+- 0.0
+- 1.0
+project_name: filtered_cubic_phase_pilot
+recurrent_gain: 0.5
+save_checkpoint_every_n_steps: 250
+seed: 0
+shared_time_constant: false
+spectral_trajectory_include_wrec: false
+spectral_trajectory_log_every_n_validation_epochs: 2
+task: filtered_polynomial
+time_constants_config:
+  type: discrete
+  values:
+  - 1.0
+track_gradients: false
+track_local_dynamics_trajectory: true
+track_recurrent_restructuring: true
+track_spectral_snapshots: true
+track_spectral_trajectory: true
+track_tau_trajectory: false
+use_biases: false
+use_lr_scheduler: false
+val_every_n_steps: 50
+validation_seed: 2718
+weight_decay: 0.0
+wrec_init: normal_scaled
+zero_diag_wrec: false

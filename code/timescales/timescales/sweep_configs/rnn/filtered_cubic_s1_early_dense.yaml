@@ -1,0 +1,27 @@
+base_config: "configs/rnn/filtered_polynomial.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "init{global_init_scale}_beta{activation_kwargs__beta}"
+
+fixed_overrides:
+  project_name: "filtered_cubic_s1_early_dense"
+  polynomial_coefficients: [0.0, 0.0, 0.0, 1.0]
+  global_init_scale: 1.0
+  max_steps: 100
+  validation_schedule:
+    - until_step: 50
+      every_n_steps: 1
+    - until_step: 100
+      every_n_steps: 5
+  validate_at_step_zero: true
+  save_checkpoint_every_n_steps: 100
+  track_spectral_snapshots: false
+  track_spectral_trajectory: false
+  track_local_dynamics_trajectory: false
+  track_recurrent_restructuring: false
+
+grid:
+  global_init_scale: [1.0]
+  activation_kwargs__beta: [0.0, 0.25, 0.5, 1.0, 2.0]

@@ -1,0 +1,36 @@
+base_config: "configs/rnn/matched_second_order.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "tanh_p{pulse_rate}"
+
+fixed_overrides:
+  task: "wiener_flip_flop"
+  model_type: "rnn"
+  activation: "Tanh"
+  max_steps: 1500
+  val_every_n_steps: 50
+  save_checkpoint_every_n_steps: 50
+  num_val_trajectories: 512
+
+# Burn-in is approximately 2/p in every condition, so the forced initial pulse
+# contributes the same small boundary factor, (1-p)^(2/p) ~= exp(-2).
+variants:
+  pulse_rate:
+    "0.01":
+      p_pulse: 0.01
+      num_time_steps: 400
+      loss_burn_in_steps: 200
+    "0.02":
+      p_pulse: 0.02
+      num_time_steps: 250
+      loss_burn_in_steps: 100
+    "0.05":
+      p_pulse: 0.05
+      num_time_steps: 160
+      loss_burn_in_steps: 40
+    "0.1":
+      p_pulse: 0.1
+      num_time_steps: 120
+      loss_burn_in_steps: 20

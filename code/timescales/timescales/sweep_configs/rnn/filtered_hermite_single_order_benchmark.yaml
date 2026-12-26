@@ -1,0 +1,42 @@
+# Single-output controls distinguish intrinsic order difficulty from competition
+# among the four outputs of the joint functional-order benchmark.
+
+base_config: "configs/rnn/filtered_hermite.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "q{order}"
+
+fixed_overrides:
+  project_name: "filtered_hermite_single_order_benchmark"
+  pole_radii: [0.95]
+  input_feature_orders: [1]
+  hidden_size: 128
+  batch_size: 256
+  num_val_trajectories: 1024
+  max_steps: 10000
+  val_every_n_steps: 100
+  learning_rate: 0.001
+  use_lr_scheduler: false
+  activation: "Tanh"
+  dynamics_type: "rate"
+  recurrent_gain: 0.5
+  wrec_init: "normal_scaled"
+  input_bias_init_std: 0.0
+  use_biases: true
+  track_spectral_trajectory: true
+  spectral_trajectory_top_k: 4
+  track_recurrent_restructuring: true
+  save_checkpoint_every_n_steps: 500
+
+variants:
+  order:
+    1:
+      hermite_orders: [1]
+    2:
+      hermite_orders: [2]
+    3:
+      hermite_orders: [3]
+    4:
+      hermite_orders: [4]

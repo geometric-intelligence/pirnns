@@ -1,0 +1,21 @@
+base_config: ../../configs/language/tinystories_k1.yaml
+output_root: /home/facosta/tinystories/runs/k1_lr_pilot_50m
+seeds: [0]
+
+experiments:
+  - name: lr_1.5e-4
+    overrides:
+      learning_rate: 0.00015
+      max_tokens: 50003968
+  - name: lr_3e-4
+    overrides:
+      learning_rate: 0.0003
+      max_tokens: 50003968
+  - name: lr_6e-4
+    overrides:
+      learning_rate: 0.0006
+      max_tokens: 50003968
+  - name: lr_1e-3
+    overrides:
+      learning_rate: 0.001
+      max_tokens: 50003968

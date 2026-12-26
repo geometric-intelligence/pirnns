@@ -1,0 +1,66 @@
+# Width-reduced Figure 2 gain/initial-scale sweep.
+#
+# Keeps the 2,000-step trajectories needed to sample the slow (tau=400)
+# channel, while reducing recurrent width from 512 to 128. Validation every
+# 25 optimizer steps still gives 160 points per learning curve; checkpoints
+# remain every 50 steps for the spectral trajectory analyses.
+
+base_config: "configs/rnn/flip_flop_hetero.yaml"
+n_seeds: 5
+seeds_outermost: true
+
+naming:
+  format: "{condition}"
+
+fixed_overrides:
+  project_name: "figure2_spectral_gap_scale_controls_mse_n128"
+  task: "signed_flip_flop"
+  activation: "Identity"
+  hidden_size: 128
+  recurrent_parameterization: "clark"
+  wrec_init: "normal_scaled"
+  zero_diag_wrec: false
+  use_biases: false
+  dynamics_type: "voltage"
+
+  optimizer_name: "adam"
+  learning_rate: 0.001
+  use_lr_scheduler: false
+  lr_scheduler_gamma: 1.0
+  weight_decay: 0.0
+  clark_loss_scaling: true
+
+  n_bits: 3
+  p_pulse: [0.01, 0.005, 0.0025]
+  pulse_amplitude: 1.0
+  num_time_steps: 2000
+  dt: 0.1
+  validation_seed: 8675309
+  num_val_trajectories: 2000
+  batch_size: 200
+  num_workers: 4
+  init_hidden_value: null
+  output_coupling_gamma: 0.03
+
+  max_steps: 4000
+  val_every_n_steps: 25
+  save_checkpoint_every_n_steps: 50
+  track_tau_trajectory: false
+  track_spectral_snapshots: true
+  track_spectral_trajectory: false
+  track_gradients: false
+  track_recurrent_restructuring: false
+
+variants:
+  condition:
+    s1_g0.3: {recurrent_gain: 0.3, wrec_init_scale: 1.0}
+    s1_g0.5: {recurrent_gain: 0.5, wrec_init_scale: 1.0}
+    s1_g0.7: {recurrent_gain: 0.7, wrec_init_scale: 1.0}
+    s1_g0.9: {recurrent_gain: 0.9, wrec_init_scale: 1.0}
+    s1_g0.99: {recurrent_gain: 0.99, wrec_init_scale: 1.0}
+
+    fixedprod_g0.3: {recurrent_gain: 0.3, wrec_init_scale: 1.6666666667}
+    # s1_g0.5 above is also the g*s=0.5 control at g=0.5.
+    fixedprod_g0.7: {recurrent_gain: 0.7, wrec_init_scale: 0.7142857143}
+    fixedprod_g0.9: {recurrent_gain: 0.9, wrec_init_scale: 0.5555555556}
+    fixedprod_g0.99: {recurrent_gain: 0.99, wrec_init_scale: 0.5050505051}

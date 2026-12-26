@@ -1,0 +1,51 @@
+# Same unit-circle temporal poles, different functional order of the initial cue.
+
+project_name: "hermite_sine_cue_proof_of_life"
+model_type: "rnn"
+task: "hermite_sine_cue"
+seed: 0
+
+accelerator: "gpu"
+devices: "auto"
+
+hermite_orders: [1, 2]
+input_feature_orders: [1]
+period: 20.0
+num_time_steps: 60
+validation_seed: 31415
+dt: 1.0
+
+hidden_size: 128
+activation: "Identity"
+dynamics_type: "rate"
+learn_time_constants: false
+time_constants_config:
+  type: "discrete"
+  values: [1.0]
+shared_time_constant: false
+normalize_hidden: false
+zero_diag_wrec: false
+recurrent_gain: 0.5
+noise_std: 0.0
+wrec_init: "normal_scaled"
+alpha_parameterization: "linear"
+use_biases: true
+input_bias_init_std: 0.1
+
+learning_rate: 0.001
+weight_decay: 0.0
+max_steps: 3000
+val_every_n_steps: 50
+lr_step_size: 1000
+gamma: 1.0
+use_lr_scheduler: false
+batch_size: 128
+num_val_trajectories: 512
+num_workers: 4
+gradient_clip_val: 1.0
+
+track_gradients: false
+track_tau_trajectory: false
+track_spectral_snapshots: false
+track_spectral_trajectory: false
+track_recurrent_restructuring: false

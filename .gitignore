@@ -1,55 +1,72 @@
-# Python
+# This repository contains public source. Private workspace companions stay local.
+/*
+!/.gitignore
+!/README.md
+!/code/
+!/experiments/
+!/project_site/
+!/tools/
+
+/code/*
+!/code/timescales/
+
+# Environments, caches, run logs, weights and generated artifacts.
+.DS_Store
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
-
-# Jupyter
-*.ipynb_checkpoints
-
-# Logs and checkpoints
-*.log 
-*.pth
-*.pt
-*.ckpt
-*.json
-/timescales/logs/checkpoints/*
-/timescales/logs/*
-
-# Generated figures
-timescales/notebooks/**/*.pdf
-loss_landscape.png
-output.pdf
-plot_landscape.py
-local_artifacts/
-
-# Notebook cache directories (precomputed .npy arrays)
-timescales/notebooks/**/.cache/
-
-# Generated CSV tables
-timescales/notebooks/**/best_seeds.csv
-
-
-# Sandbox results
-sandbox/**/results/
-
-# Animations
-*.mp4
-
-#VSCode
-.vscode/
-
-# AI / editor metadata
-.cursor/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.cache/
 .claude/
+.cursor/
 CLAUDE.md
-
-
-# macOS
-.DS_Store
-
-# Lightning
-lightning_logs/
-
-
-# Wandb
+.vscode/
 wandb/
+lightning_logs/
+*.log
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.mp4
+*.zip
+*.tar.gz
+/code/timescales/output/
+/code/timescales/tmp/
+/code/timescales/timescales/logs/
+/code/timescales/timescales/notebooks/**/figs/
+/code/timescales/timescales/notebooks/**/*.html
+
+# Preserve figure-analysis source without publishing raw/private experiment data.
+/code/timescales/experiment_results/**
+!/code/timescales/experiment_results/**/
+!/code/timescales/experiment_results/**/*.py
+!/code/timescales/experiment_results/**/*.sh
+!/code/timescales/experiment_results/**/source/**/*.yaml
+!/code/timescales/experiment_results/**/source/**/*.yml
+/code/timescales/experiment_releases/**
+!/code/timescales/experiment_releases/**/
+!/code/timescales/experiment_releases/**/*.py
+!/code/timescales/experiment_releases/**/*.sh
+!/code/timescales/experiment_releases/**/*.yaml
+!/code/timescales/experiment_releases/**/*.yml
+
+# Local experiment results and the private dashboard data are synced separately.
+/experiments/*/results/
+/project_site/public/data/
+/project_site/public/figures/
+/project_site/source_data/
+/project_site/*.jpg
+/project_site/verification.json
+/project_site/browser_verification.json
+
+# The independently synced Overleaf checkout, reviews, releases, source snapshots,
+# PDFs and consolidation recovery data are excluded by the root allowlist above.

@@ -1,0 +1,12 @@
+base_config: "configs/rnn/driven_resonator.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "g{recurrent_gain}"
+
+fixed_overrides:
+  project_name: "driven_resonator_pilot"
+
+grid:
+  recurrent_gain: [0.3, 0.5, 0.7, 0.95]

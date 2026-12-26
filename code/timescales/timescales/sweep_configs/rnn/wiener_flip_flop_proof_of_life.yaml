@@ -1,0 +1,23 @@
+# Linear-Wiener ceiling versus nonlinear overwrite across two update rates.
+
+base_config: "configs/rnn/wiener_flip_flop.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "{network}_p{p_pulse}"
+
+fixed_overrides:
+  max_steps: 1000
+  val_every_n_steps: 50
+  use_lr_scheduler: false
+
+variants:
+  network:
+    linear:
+      activation: "Identity"
+    tanh:
+      activation: "Tanh"
+
+grid:
+  p_pulse: [0.1, 0.5]

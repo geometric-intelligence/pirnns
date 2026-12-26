@@ -1,0 +1,42 @@
+# Parameter-matched tanh rate-RNN replication of the scale-free transformer sweep.
+
+base_config: "configs/rnn/categorical_multiscale_hmm_tanh_rate.yaml"
+n_seeds: 1
+seeds_outermost: true
+
+fixed_overrides:
+  n_components: 6
+  timescales: [2.0, 4.0, 8.0, 16.0, 32.0, 64.0]
+  observation_flip_probabilities:
+    - 0.0500000000
+    - 0.1589637697
+    - 0.2415428660
+    - 0.3041261210
+    - 0.3515553576
+    - 0.3875000000
+  context_length: 64
+  statistic_fit_min_lag: 2
+  statistic_fit_max_lag: 32
+  entropy_fit_min_context: 2
+  entropy_fit_max_context: 16
+  nested_pool_num_tokens: 1048576
+  batch_size: 64
+  # V=64 and N=148 gives 41,144 trainable parameters versus 41,216 in the
+  # transformer (0.17% fewer).
+  hidden_size: 148
+
+experiments:
+  - name: "P_16384"
+    overrides: {num_train_tokens: 16384, max_epochs: 100}
+  - name: "P_32768"
+    overrides: {num_train_tokens: 32768, max_epochs: 80}
+  - name: "P_65536"
+    overrides: {num_train_tokens: 65536, max_epochs: 60}
+  - name: "P_131072"
+    overrides: {num_train_tokens: 131072, max_epochs: 50}
+  - name: "P_262144"
+    overrides: {num_train_tokens: 262144, max_epochs: 40}
+  - name: "P_524288"
+    overrides: {num_train_tokens: 524288, max_epochs: 30}
+  - name: "P_1048576"
+    overrides: {num_train_tokens: 1048576, max_epochs: 20}

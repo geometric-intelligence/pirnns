@@ -1,0 +1,60 @@
+# Controlled functional-order benchmark at one shared temporal pole.
+#
+# The four target channels have equal variance and the same AR(1) pole, but
+# depend on normalized Hermite innovations of orders 1--4.  The raw linear
+# model can access only q=1; the lifted linear control receives all four
+# innovations explicitly; the memoryless control isolates feature synthesis.
+
+base_config: "configs/rnn/filtered_hermite.yaml"
+n_seeds: 5
+seeds_outermost: true
+
+naming:
+  format: "{condition}"
+
+fixed_overrides:
+  project_name: "filtered_hermite_functional_order_benchmark"
+  hermite_orders: [1, 2, 3, 4]
+  pole_radii: [0.95]
+  input_feature_orders: [1]
+  hidden_size: 128
+  batch_size: 256
+  num_val_trajectories: 1024
+  max_steps: 10000
+  val_every_n_steps: 100
+  learning_rate: 0.001
+  use_lr_scheduler: false
+  recurrent_gain: 0.5
+  wrec_init: "normal_scaled"
+  wrec_init_scale: 1.0
+  input_bias_init_std: 0.0
+  use_biases: true
+  track_spectral_trajectory: true
+  spectral_trajectory_top_k: 4
+  track_recurrent_restructuring: true
+  save_checkpoint_every_n_steps: 500
+
+variants:
+  condition:
+    raw_linear:
+      activation: "Identity"
+      dynamics_type: "rate"
+    raw_tanh_rate:
+      activation: "Tanh"
+      dynamics_type: "rate"
+    raw_tanh_voltage:
+      activation: "Tanh"
+      dynamics_type: "voltage"
+    lifted_linear:
+      activation: "Identity"
+      dynamics_type: "rate"
+      input_feature_orders: [1, 2, 3, 4]
+    raw_tanh_memoryless:
+      activation: "Tanh"
+      dynamics_type: "rate"
+      recurrent_gain: 0.0
+      freeze_wrec: true
+      alpha_parameterization: "linear"
+      time_constants_config:
+        type: "discrete"
+        values: [1.0]

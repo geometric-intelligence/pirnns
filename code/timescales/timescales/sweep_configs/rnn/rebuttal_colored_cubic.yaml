@@ -1,0 +1,30 @@
+base_config: "configs/rnn/filtered_polynomial.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "rho{input_ar1}"
+
+fixed_overrides:
+  project_name: "rebuttal_colored_cubic"
+  polynomial_coefficients: [0.0, 0.0, 0.0, 1.0]
+  activation_kwargs:
+    beta: 0.5
+  global_init_scale: 0.5
+  max_steps: 8000
+  validation_schedule:
+    - until_step: 50
+      every_n_steps: 1
+    - until_step: 100
+      every_n_steps: 5
+    - until_step: 8000
+      every_n_steps: 50
+  validate_at_step_zero: true
+  save_checkpoint_every_n_steps: 250
+  track_spectral_snapshots: false
+  track_spectral_trajectory: false
+  track_local_dynamics_trajectory: false
+  track_recurrent_restructuring: false
+
+grid:
+  input_ar1: [0.0, 0.8]

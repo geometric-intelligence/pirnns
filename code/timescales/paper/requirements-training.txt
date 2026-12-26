@@ -1,0 +1,6 @@
+-r requirements-figures.txt
+torch>=2.7,<3
+lightning>=2.5,<3
+PyYAML>=6,<7
+wandb>=0.19.10,<0.20
+h5py>=3.14,<4

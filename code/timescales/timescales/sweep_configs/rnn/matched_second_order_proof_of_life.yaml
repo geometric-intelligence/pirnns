@@ -1,0 +1,28 @@
+base_config: "configs/rnn/matched_second_order.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "{task_law}_{network}_p{p_pulse}"
+
+variants:
+  task_law:
+    flip_flop:
+      task: "wiener_flip_flop"
+    gaussian:
+      task: "gaussian_flip_flop_surrogate"
+  network:
+    linear:
+      model_type: "rnn"
+      activation: "Identity"
+    tanh:
+      model_type: "rnn"
+      activation: "Tanh"
+    gated:
+      model_type: "gated_flip_flop"
+      learning_rate: 0.003
+      gated_init_b: 1.0
+      gated_init_c: 0.0
+
+grid:
+  p_pulse: [0.1, 0.5]

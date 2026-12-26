@@ -1,0 +1,28 @@
+# The two missing corners of the feature x memory control experiment.
+
+base_config: "configs/rnn/filtered_hermite.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "{control}"
+
+fixed_overrides:
+  max_steps: 2000
+  val_every_n_steps: 50
+  use_lr_scheduler: false
+
+variants:
+  control:
+    lifted_linear_recurrent:
+      input_feature_orders: [1, 2]
+      activation: "Identity"
+    raw_tanh_memoryless:
+      input_feature_orders: [1]
+      activation: "Tanh"
+      recurrent_gain: 0.0
+      freeze_wrec: true
+      alpha_parameterization: "linear"
+      time_constants_config:
+        type: "discrete"
+        values: [1.0]

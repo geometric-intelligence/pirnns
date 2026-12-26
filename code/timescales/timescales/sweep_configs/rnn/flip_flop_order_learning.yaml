@@ -1,0 +1,18 @@
+base_config: "configs/rnn/matched_second_order.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "tanh_p{p_pulse}"
+
+fixed_overrides:
+  task: "wiener_flip_flop"
+  model_type: "rnn"
+  activation: "Tanh"
+  max_steps: 1000
+  val_every_n_steps: 25
+  save_checkpoint_every_n_steps: 25
+  num_val_trajectories: 1024
+
+grid:
+  p_pulse: [0.1, 0.5]

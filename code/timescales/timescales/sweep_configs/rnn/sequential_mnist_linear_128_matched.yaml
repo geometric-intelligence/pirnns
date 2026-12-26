@@ -1,0 +1,43 @@
+# Five-seed, 128-state linear rate-RNN benchmark on the same validation subset
+# used by the nonlinear plateau screens.
+base_config: "configs/rnn/sequential_mnist.yaml"
+n_seeds: 5
+seeds_outermost: true
+
+naming:
+  format: "{condition}"
+
+fixed_overrides:
+  project_name: "sequential_mnist_linear_128_matched"
+  enable_wandb: false
+  hidden_size: 128
+  activation: "Identity"
+  dynamics_type: "rate"
+  use_biases: true
+  recurrent_gain: 0.85
+  wrec_init: "orthogonal"
+  global_init_scale: 1.0
+  wrec_init_scale: 1.0
+  win_init_scale: 1.0
+  wout_init_scale: 1.0
+  max_steps: 10000
+  val_subset: 5000
+  validation_schedule:
+    - until_step: 200
+      every_n_steps: 5
+    - until_step: 1000
+      every_n_steps: 20
+    - until_step: 10000
+      every_n_steps: 100
+  validate_at_step_zero: true
+  save_checkpoint_every_n_steps: 1000
+  track_gradients: false
+  track_tau_trajectory: false
+  track_spectral_snapshots: false
+  track_spectral_trajectory: false
+  track_local_dynamics_trajectory: false
+  track_recurrent_restructuring: false
+
+variants:
+  condition:
+    linear128: {}

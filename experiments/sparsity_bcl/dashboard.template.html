@@ -1,0 +1,167 @@
+<div id="bcl-sparsity-pilot">
+  <style>
+    #bcl-sparsity-pilot { display: grid; gap: calc(var(--font-size-base) * 1); }
+    #bcl-sparsity-pilot .detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: calc(var(--font-size-base) * 1); }
+    #bcl-sparsity-pilot .selection { display: grid; gap: calc(var(--font-size-base) * .5); }
+    #bcl-sparsity-pilot .method { display: grid; gap: calc(var(--font-size-base) * .5); }
+    @media(max-width:650px) { #bcl-sparsity-pilot .detail-grid { grid-template-columns: minmax(0,1fr); } }
+  </style>
+  <div>
+    <h2>Sparsity and the BCL realization</h2>
+    <span class="text-small text-muted">195 runs · 16 hidden units · 5 paired seeds · stationary signed NBFF</span>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">Experiment
+      <select id="bcl-protocol" class="form-select">
+        <option value="from_scratch">Train from random initialization</option>
+        <option value="free_population">Continue from an exact BCL network</option>
+        <option value="exact_bcl_coordinates">Keep the BCL operator exactly fixed</option>
+      </select>
+    </label>
+    <label class="form-label">Penalty
+      <select id="bcl-penalty" class="form-select">
+        <option value="activity_ratio">Normalized activity sparsity (signed λ)</option>
+        <option value="weight_l1">Recurrent weight L1 (positive λ)</option>
+      </select>
+    </label>
+  </div>
+  <p id="bcl-context" class="text-small"></p>
+  <div class="viz-controls">
+    <label class="form-check"><input id="bcl-gate" class="form-check-input" type="checkbox"><span class="form-check-label">Show only models meeting the BCL discrepancy limit</span></label>
+    <label class="form-label">Discrepancy limit (MSE)
+      <select id="bcl-tolerance" class="form-select"><option value="0.00001">0.00001</option><option value="0.0001">0.0001</option><option value="0.001" selected>0.001</option><option value="0.01">0.01</option></select>
+    </label>
+  </div>
+  <section id="bcl-overview" data-viz-composition>
+    <div data-viz-container></div>
+    <script type="application/json" data-viz-chart>__INITIAL_CHART__</script>
+  </section>
+  <p id="bcl-counts" class="text-small text-muted" aria-live="polite"></p>
+  <hr>
+  <div class="selection">
+    <h3>Inspect one run</h3>
+    <div class="viz-controls">
+      <label class="form-label">λ <span id="bcl-lambda-value" class="tabular-nums"></span><input id="bcl-lambda" class="form-range" type="range" min="0" max="8" value="4" step="1"></label>
+      <label class="form-label">Paired seed<select id="bcl-seed" class="form-select"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    </div>
+    <div id="bcl-readout" class="tabular-nums" aria-live="polite"></div>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">Learning trajectory<select id="bcl-trajectory" class="form-select"><option value="dimensions">Participation ratios</option><option value="prediction">BCL prediction discrepancy</option></select></label>
+    <label class="form-label">Final spectrum<select id="bcl-spectrum" class="form-select"><option value="hankel_singular_values">Input-weighted Hankel singular values</option><option value="covariance_eigenvalues">Hidden covariance eigenvalues</option><option value="neuron_variance">Variance by neuron</option></select></label>
+  </div>
+  <div class="detail-grid">
+    <section id="bcl-learning" data-viz-composition><div data-viz-container></div></section>
+    <section id="bcl-spectral" data-viz-composition><div data-viz-container></div></section>
+  </div>
+  <details class="method">
+    <summary>Methods, checks and limits</summary>
+    <div class="method text-small">
+      <p>Pulse probabilities: 0.01, 0.005 and 0.0025; BCL poles: 0.99, 0.995 and 0.9975. Population BCL MSE: <span id="bcl-baseline"></span>. Models use h(t) = A h(t−1) + B x(t), ŷ(t) = C h(t), equivalent to a bias-free linear leaky RNN with Δt = 0.1 and τ = 1.</p>
+      <p>Training uses differentiable stationary covariance calculations, rather than finite-sequence backpropagation. Random-initialization runs receive 8,000 Adam updates; continuation runs receive 1,800. Both receive a further 1,000 updates with a lower, decreasing learning rate. The recurrence is projected to spectral norm ≤ 0.9995; input/readout Frobenius norms are capped at 8.</p>
+      <p>The signed activity penalty is L1/(√16 L2) of the vector of stationary neuron RMS values. It measures neuron recruitment, and is not raw per-timestep activation L1. Negative λ favors distributed RMS activity; positive λ favors concentration. Weight L1 is the mean absolute effective recurrent weight before the leaky update; its coefficients are not directly comparable with activity coefficients.</p>
+      <p>The fixed-operator control optimizes an invertible state-coordinate transformation for 1,200 updates, with singular values constrained to [0.25, 4] and a 0.01 mean coordinate-displacement cost. All its predictions are identical to BCL by construction. Its λ sweep also trades off against that displacement cost. It establishes feasibility, rather than discovery of the BCL through learning.</p>
+      <p>Covariance PR uses the full covariance spectrum. Neuron-energy participation uses only its diagonal, and can change under rotation. The input-weighted Hankel spectrum uses the pulse covariance in the controllability Gramian; it measures observable predictive dynamics. Three-dimensional BCL computations can recruit all 16 neurons.</p>
+      <p>Overview marks are individual seeds: five paired initializations at each tested λ. No curve is fitted and no points are connected across λ. Coincident marks can overlap; their tooltip lists the observations. The λ axis uses its actual numerical spacing, so small coefficients cluster near zero. The discrepancy limit is a display criterion, not a statistical equivalence test. Strongly penalized runs remain visible by default, including those with worse prediction.</p>
+      <p id="bcl-validation"></p>
+      <p>This is a small CPU population-loss pilot, not the paper's width-512 stochastic-training setup. The training constraints, initialization and finite optimization horizon can affect the results. A larger BPTT replication is needed before a claim about the original training regime.</p>
+    </div>
+  </details>
+  <script id="bcl-data" type="application/json">__DATA__</script>
+</div>
+<script type="module">
+import { mountChart } from "https://persistent.oaistatic.com/plugins/visualize/charts/1.8.1/element.js";
+const root = document.getElementById('bcl-sparsity-pilot');
+const data = JSON.parse(root.querySelector('#bcl-data').textContent);
+const nice = n => n === 0 ? '0' : Math.abs(n) < .0001 ? n.toExponential(2) : Number(n.toPrecision(4)).toString();
+const lambdas = penalty => [...new Set(data.runs.filter(r => r.penalty === penalty || r.penalty === 'none').map(r=>r.lambda_))].sort((a,b)=>a-b);
+function selectedRuns(state) {
+  return data.runs.filter(r=>r.protocol===state.protocol && (r.penalty===state.penalty || r.penalty==='none'));
+}
+function buildOverview(state) {
+  const all=selectedRuns(state), ls=lambdas(state.penalty);
+  const eligible=all.filter(r=>!state.gate || r.excess_mse<=state.tolerance);
+  const dimensions=[], prediction=[];
+  for(const l of ls) {
+    for(const r of eligible.filter(r=>r.lambda_===l)) {
+      dimensions.push({lambda:l,metric:'Covariance PR',value:r.covariance_pr,name:'Seed '+r.seed+' · λ '+nice(l)+' · covariance PR'});
+      dimensions.push({lambda:l,metric:'Neuron-energy participation',value:r.neuron_pr,name:'Seed '+r.seed+' · λ '+nice(l)+' · neuron participation'});
+      prediction.push({lambda:l,value:r.excess_mse,name:'Seed '+r.seed+' · λ '+nice(l)});
+    }
+  }
+  return {charts:[
+    {id:'bcl-dimensions',title:'Representation versus λ',description:'Individual seeds · five per tested λ · no fitted curve',height:300,
+      spec:{type:'scatter',x:'lambda',y:'value',series:'metric',xLabel:'λ (linear scale)',yLabel:'Participation ratio',yDomain:[0,16]},rows:dimensions},
+    {id:'bcl-fidelity',title:'Prediction versus λ',description:'Individual seeds · population MSE in excess of BCL',height:300,
+      spec:{type:'scatter',x:'lambda',y:'value',xLabel:'λ (linear scale)',yLabel:'Excess MSE',startAtZero:true,referenceLines:[{axis:'y',value:state.tolerance,label:'Discrepancy limit'}]},rows:prediction}
+  ]};
+}
+function selectedRun(state) {
+  return selectedRuns(state).find(r=>r.lambda_===state.lambda && r.seed===state.seed);
+}
+function buildLearning(state) {
+  const r=selectedRun(state);
+  // Both histories retain the measured initial and final optimization states.
+  const unique=[...new Map(r.trace.map(t=>[t.step,t])).values()];
+  const dims=state.trajectory==='dimensions';
+  return {id:'bcl-learning-curve',title:dims?'Representation during optimization':'Prediction during optimization',height:280,
+    spec:{type:'line',x:'step',y:dims?['Covariance PR','Neuron-energy participation']:'Excess MSE',xLabel:'Optimizer updates',yLabel:dims?'Participation ratio':'Excess MSE',...(dims?{yDomain:[0,16]}:{startAtZero:true})},
+    rows:unique.map(t=>dims?{step:t.step,'Covariance PR':t.covariance_pr,'Neuron-energy participation':t.neuron_pr}:{step:t.step,'Excess MSE':t.excess_mse})};
+}
+function buildSpectrum(state) {
+  const r=selectedRun(state), field=state.spectrum;
+  const titles={hankel_singular_values:'Input-weighted Hankel spectrum',covariance_eigenvalues:'Hidden covariance spectrum',neuron_variance:'Variance by neuron'};
+  return {id:'bcl-final-spectrum',title:titles[field],height:280,
+    spec:{type:'line',x:'index',y:'value',xLabel:field==='neuron_variance'?'Neuron index':'Ordered component',yLabel:field==='hankel_singular_values'?'Singular value':'Variance',startAtZero:true},
+    rows:r[field].map((v,i)=>({index:i+1,value:v}))};
+}
+// PURE_CONFIG_END: the builder validates these same functions offline.
+const defaults={protocol:'from_scratch',penalty:'activity_ratio',gate:false,tolerance:.001,lambda:0,seed:0,trajectory:'dimensions',spectrum:'hankel_singular_values'};
+let state={...defaults};
+function restore(snapshot) {
+  const saved=snapshot?.privateContent;
+  if(!saved || saved.version!==1) return;
+  const candidate={...defaults,...saved.state};
+  if(!['from_scratch','free_population','exact_bcl_coordinates'].includes(candidate.protocol) || !['activity_ratio','weight_l1'].includes(candidate.penalty)) return;
+  if(!lambdas(candidate.penalty).includes(candidate.lambda) || !Number.isInteger(candidate.seed) || candidate.seed<0 || candidate.seed>4) return;
+  if(![.00001,.0001,.001,.01].includes(candidate.tolerance) || typeof candidate.gate!=='boolean') return;
+  if(!['dimensions','prediction'].includes(candidate.trajectory) || !['hankel_singular_values','covariance_eigenvalues','neuron_variance'].includes(candidate.spectrum)) return;
+  state=candidate;
+}
+restore(window.openai?.widgetState);
+const byId=id=>root.querySelector('#bcl-'+id);
+const chart=mountChart(byId('overview').querySelector('[data-viz-container]'),buildOverview(state));
+const learning=mountChart(byId('learning').querySelector('[data-viz-container]'),buildLearning(state));
+const spectral=mountChart(byId('spectral').querySelector('[data-viz-container]'),buildSpectrum(state));
+function render() {
+  for(const key of ['protocol','penalty','tolerance','seed','trajectory','spectrum']) byId(key).value=String(state[key]);
+  byId('gate').checked=state.gate;
+  const ls=lambdas(state.penalty);
+  byId('lambda').max=String(ls.length-1);byId('lambda').value=String(ls.indexOf(state.lambda));
+  byId('lambda-value').textContent=nice(state.lambda);
+  const r=selectedRun(state),all=selectedRuns(state);
+  const pass=all.filter(x=>x.excess_mse<=state.tolerance).length;
+  const contexts={from_scratch:'Random initialization · 9,000 updates · prediction and representation both learned',free_population:'Exact BCL initialization · 2,800 updates · all A, B and C entries trainable',exact_bcl_coordinates:'Exact BCL operator held fixed · 1,200 updates · coordinate optimization with a displacement cost'};
+  byId('context').textContent=contexts[state.protocol];
+  byId('counts').textContent=ls.map(l=>{const a=all.filter(x=>x.lambda_===l);return 'λ '+nice(l)+': '+a.filter(x=>!state.gate||x.excess_mse<=state.tolerance).length+'/5 seeds';}).join(' · ');
+  byId('readout').textContent='Covariance PR '+nice(r.covariance_pr)+' · Neuron participation '+nice(r.neuron_pr)+' · Excess MSE '+nice(r.excess_mse)+' · '+(r.excess_mse<=state.tolerance?'Within':'Above')+' discrepancy limit';
+  byId('baseline').textContent=nice(data.metadata.bcl_mse);
+  const v=data.validation;
+  byId('validation').textContent='Independent validation: '+v.heldout_trajectories+' shared held-out trajectories; '+v.burn_in+' burn-in steps and '+v.scored_steps+' scored steps each. Held-out BCL MSE '+nice(v.heldout_bcl_mse)+' (SE '+nice(v.heldout_bcl_mse_se)+'). Maximum covariance-solver discrepancy '+nice(v.covariance_max_absolute_error)+'. Fixed-operator prediction discrepancy ≤ '+nice(v.exact_control_max_discrepancy)+'. Selected model held-out MSE '+nice(r.heldout_mse)+' (SE '+nice(r.heldout_mse_se)+'); held-out BCL discrepancy '+nice(r.heldout_bcl_discrepancy)+'.';
+  chart.config=buildOverview(state);learning.config=buildLearning(state);spectral.config=buildSpectrum(state);
+}
+function save() {
+  window.openai?.setWidgetState?.({modelContent:{experiment:state.protocol,penalty:state.penalty,lambda:state.lambda,seed:state.seed,discrepancyLimit:state.tolerance},privateContent:{version:1,state:{...state}}})?.catch(()=>{});
+}
+for(const key of ['protocol','penalty','tolerance','seed','trajectory','spectrum','gate']) {
+  byId(key).addEventListener('change',()=>{
+    state[key]=key==='gate'?byId(key).checked:['tolerance','seed'].includes(key)?Number(byId(key).value):byId(key).value;
+    if(!lambdas(state.penalty).includes(state.lambda))state.lambda=0;
+    render();save();
+  });
+}
+byId('lambda').addEventListener('input',()=>{state.lambda=lambdas(state.penalty)[Number(byId('lambda').value)];render();});
+byId('lambda').addEventListener('change',save);
+window.addEventListener('openai:set_globals',event=>{restore(event.detail?.globals?.widgetState);render();});
+render();
+</script>

@@ -1,0 +1,50 @@
+# Minimal follow-up testing whether departure from the linear-loss trajectory
+# coincides with a change in origin-Jacobian stability.
+base_config: "configs/rnn/sequential_mnist.yaml"
+n_seeds: 1
+seeds_outermost: true
+
+naming:
+  format: "{condition}"
+
+fixed_overrides:
+  project_name: "sequential_mnist_jacobian_s1_beta"
+  enable_wandb: false
+  hidden_size: 128
+  activation: "NormalizedTanh"
+  dynamics_type: "rate"
+  use_biases: false
+  recurrent_gain: 0.85
+  wrec_init: "orthogonal"
+  global_init_scale: 1.0
+  wrec_init_scale: 1.0
+  win_init_scale: 1.0
+  wout_init_scale: 1.0
+  max_steps: 3000
+  val_subset: 5000
+  validation_schedule:
+    - until_step: 200
+      every_n_steps: 5
+    - until_step: 1000
+      every_n_steps: 20
+    - until_step: 3000
+      every_n_steps: 100
+  validate_at_step_zero: true
+  save_checkpoint_every_n_steps: 500
+  track_gradients: false
+  track_tau_trajectory: false
+  track_spectral_snapshots: false
+  track_spectral_trajectory: true
+  spectral_trajectory_top_k: 4
+  spectral_trajectory_log_every_n_validation_epochs: 1
+  track_local_dynamics_trajectory: false
+  track_recurrent_restructuring: false
+
+variants:
+  condition:
+    ortho_g0p85_s1_b0p15_jacobian:
+      activation_kwargs: {beta: 0.15}
+    ortho_g0p85_s1_b0p2_jacobian:
+      activation_kwargs: {beta: 0.2}
+    ortho_g0p85_s1_b0p3_jacobian:
+      activation_kwargs: {beta: 0.3}

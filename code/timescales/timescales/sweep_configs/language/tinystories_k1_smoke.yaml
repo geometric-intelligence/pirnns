@@ -1,0 +1,12 @@
+base_config: ../../configs/language/tinystories_k1.yaml
+output_root: /home/facosta/tinystories/runs/k1_smoke
+seeds: [0]
+
+experiments:
+  - name: smoke_lr_3e-4
+    overrides:
+      learning_rate: 0.0003
+      max_tokens: 2031616
+      validation_max_tokens: 1048576
+      evaluation_milestones: [2031616]
+      sample_max_new_tokens: 32

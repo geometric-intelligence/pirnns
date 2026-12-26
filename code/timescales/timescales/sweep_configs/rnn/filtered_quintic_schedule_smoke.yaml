@@ -1,0 +1,35 @@
+base_config: "configs/rnn/filtered_polynomial.yaml"
+n_seeds: 1
+seeds_outermost: true
+
+naming:
+  format: "init{global_init_scale}_beta{activation_kwargs__beta}"
+
+fixed_overrides:
+  project_name: "filtered_quintic_schedule_smoke_v2"
+  polynomial_coefficients: [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+  activation_kwargs:
+    beta: 0.5
+  hidden_size: 16
+  batch_size: 8
+  num_val_trajectories: 16
+  num_time_steps: 32
+  loss_burn_in_steps: 8
+  max_steps: 12
+  validation_schedule:
+    - until_step: 5
+      every_n_steps: 1
+    - until_step: 8
+      every_n_steps: 3
+    - until_step: 12
+      every_n_steps: 4
+  validate_at_step_zero: true
+  save_checkpoint_every_n_steps: 4
+  track_spectral_snapshots: false
+  track_spectral_trajectory: false
+  track_local_dynamics_trajectory: false
+  track_recurrent_restructuring: false
+
+grid:
+  global_init_scale: [0.1]
+  activation_kwargs__beta: [0.5]

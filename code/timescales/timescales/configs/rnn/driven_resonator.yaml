@@ -1,0 +1,58 @@
+# Three input-driven damped resonators with analytic target poles.
+
+project_name: "driven_resonator_pilot"
+enable_wandb: false
+model_type: "rnn"
+task: "driven_resonator"
+seed: 0
+
+accelerator: "gpu"
+devices: "auto"
+
+resonator_radii: [0.75, 0.88, 0.96]
+resonator_frequencies: [0.2617993877991494, 0.5235987755982988, 1.0471975511965976]
+input_std: 1.0
+observation_noise_std: 0.0
+num_time_steps: 256
+loss_burn_in_steps: 128
+validation_seed: 31415
+dt: 1.0
+
+hidden_size: 128
+activation: "Identity"
+learn_time_constants: false
+time_constants_config:
+  type: "discrete"
+  values: [1.0]
+shared_time_constant: false
+normalize_hidden: false
+zero_diag_wrec: false
+recurrent_gain: 0.5
+noise_std: 0.0
+wrec_init: "normal_scaled"
+wrec_init_scale: 1.0
+alpha_parameterization: "exponential"
+dynamics_type: "rate"
+use_biases: false
+
+learning_rate: 0.001
+weight_decay: 0.0
+max_steps: 3000
+val_every_n_steps: 50
+lr_step_size: 1000
+gamma: 1.0
+use_lr_scheduler: false
+optimizer_name: "adam"
+batch_size: 128
+num_val_trajectories: 512
+num_workers: 4
+gradient_clip_val: 1.0
+
+freeze_initial_context_projection: true
+track_gradients: false
+track_tau_trajectory: false
+track_spectral_snapshots: true
+track_spectral_trajectory: false
+track_local_dynamics_trajectory: false
+track_recurrent_restructuring: true
+save_checkpoint_every_n_steps: 250

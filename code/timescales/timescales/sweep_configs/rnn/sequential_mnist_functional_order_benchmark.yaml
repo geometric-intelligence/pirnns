@@ -1,0 +1,23 @@
+base_config: "configs/rnn/sequential_mnist.yaml"
+n_seeds: 5
+seeds_outermost: true
+
+naming:
+  format: "{network}"
+
+fixed_overrides:
+  max_steps: 10000
+  val_every_n_steps: 100
+  use_lr_scheduler: false
+
+variants:
+  network:
+    linear:
+      activation: "Identity"
+      dynamics_type: "rate"
+    tanh_rate:
+      activation: "Tanh"
+      dynamics_type: "rate"
+    tanh_voltage:
+      activation: "Tanh"
+      dynamics_type: "voltage"

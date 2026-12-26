@@ -1,0 +1,20 @@
+# Minimal proof-of-life: two architectures x three random seeds.
+
+base_config: "configs/rnn/filtered_hermite.yaml"
+n_seeds: 3
+seeds_outermost: true
+
+naming:
+  format: "{network}"
+
+fixed_overrides:
+  max_steps: 2000
+  val_every_n_steps: 50
+  use_lr_scheduler: false
+
+variants:
+  network:
+    linear:
+      activation: "Identity"
+    tanh:
+      activation: "Tanh"
