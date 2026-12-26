@@ -16,7 +16,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     root = Path(__file__).resolve().parent / 'public'
     server = ThreadingHTTPServer(('127.0.0.1', args.port), partial(Handler, directory=str(root)))
-    print(f'Timescales research site: http://127.0.0.1:{args.port}/', flush=True)
+    print(f'Learning Dynamics research site: http://127.0.0.1:{args.port}/', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -1,4 +1,6 @@
-# Timescales
+# Learning Dynamics
+
+*How task structure shapes computation and representations in neural networks.*
 
 Research code for studying task-defined temporal prediction and recurrent
 neural-network learning. The repository preserves the original Git history;

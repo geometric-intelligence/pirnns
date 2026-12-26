@@ -1,4 +1,4 @@
-# Timescales in Recurrent Neural Networks
+# Learning Dynamics
 
 
 ## Getting Started
@@ -6,8 +6,8 @@
 ### Clone the repository & navigate to the directory:
 
 ```bash
-git clone https://github.com/geometric-intelligence/timescales.git
-cd timescales
+git clone https://github.com/geometric-intelligence/learning-dynamics.git
+cd learning-dynamics/code/timescales
 ```
 
 ### Install Poetry

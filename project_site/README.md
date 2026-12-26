@@ -1,4 +1,4 @@
-# Timescales local research notebook
+# Learning Dynamics local research notebook
 
 Run from the workspace root:
 
