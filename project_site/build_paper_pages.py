@@ -200,6 +200,7 @@ def main():
     existing=json.loads((PUBLIC/'experiments.json').read_text());pilot=[v for v in existing if v['href']=='/experiments/sparsity-bcl/']
     (PUBLIC/'experiments.json').write_text(json.dumps(pages+pilot,indent=2))
     mapping={'figure2.pdf':'linear-realizations','figure3.pdf':'nonlinear-memory','nonlinear_phase_diagram.pdf':'filtered-cubic','figure2_resonator.pdf':'driven-resonator'}
+    schematics={'figure1.pdf','figure1_nm.pdf'}
     active=[];seen=set()
     def visit(path):
         path=path.resolve()
@@ -207,8 +208,8 @@ def main():
         seen.add(path);text=record(path).read_text();text='\n'.join(re.split(r'(?<!\\)%',line)[0] for line in text.splitlines())
         for name in re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}',text):
             filename=Path(name).name
-            if filename!='figure1.pdf' and filename not in mapping:raise ValueError(f'Unmapped active figure: {name}')
-            active.append(dict(source=str(path.relative_to(WORK)),file=name,kind='schematic' if filename=='figure1.pdf' else 'experimental',page=f'/experiments/{mapping[filename]}/' if filename in mapping else None))
+            if filename not in schematics and filename not in mapping:raise ValueError(f'Unmapped active figure: {name}')
+            active.append(dict(source=str(path.relative_to(WORK)),file=name,kind='schematic' if filename in schematics else 'experimental',page=f'/experiments/{mapping[filename]}/' if filename in mapping else None))
             shutil.copy2(PAPER/name,PUBLIC/'figures'/filename)
         for name in re.findall(r'\\input\{([^}]+)\}',text):
             child=PAPER/(name+'.tex')
